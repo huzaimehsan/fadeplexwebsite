@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* Tokens sampled from the approved app screens. */
+@theme {
+  --color-lime: #bef600;
+  --color-lime-hi: #d1fa2c;
+  --color-lime-lo: #8fdc06;
+  --color-card: #101411;
+  --color-line: #343834;
+  --color-soft: #b4b9b4;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --radius-card: 16px;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-lime); outline-offset: 4px; border-radius: 6px; }
+  .on-lime :focus-visible, .on-lime:focus-visible { outline-color: #000; }
+  ::selection { background: var(--color-lime); color: #000; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  @media (min-width: 64rem) { .wrap { width: min(100% - 6rem, 84rem); } }
+
+  .display { font-size: clamp(2.5rem, 6.2vw, 5.75rem); }
+  .title { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+  .lead { font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); line-height: 1.5; color: var(--color-soft); }
+
+  /* The tagline keeps the italic capitals of the approved splash screen. */
+  .tagline { font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.94; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+    min-height: 3.5rem; padding: 0.75rem 1.9rem; border-radius: 999px;
+    font-weight: 700; font-size: 1.0625rem; line-height: 1.15; text-align: center;
+    transition: box-shadow 0.25s, background-color 0.25s, transform 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { border-radius: 999px; }
+  .btn-primary {
+    color: #000; border: 1.5px solid #dcff62;
+    background: linear-gradient(180deg, var(--color-lime-hi), var(--color-lime-lo));
+    box-shadow: 0 0 26px -8px rgb(150 255 0 / 0.65);
+  }
+  .btn-primary:hover { box-shadow: 0 0 44px -4px rgb(150 255 0 / 0.85); }
+  .btn-outline { color: #fff; background: #000; border: 2px solid #fff; }
+  .btn-outline:hover { background: #1b201c; }
+
+  .chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.45rem 1.1rem; border-radius: 999px; border: 1px solid #4a4f4a; background: #1a1e1b; font-weight: 500; font-size: 0.9375rem; transition: background-color 0.2s, color 0.2s; }
+  .chip:hover { border-color: #8b918b; }
+  .chip[aria-pressed="true"] { background: var(--color-lime); border-color: var(--color-lime); color: #000; font-weight: 600; }
+
+  .tag { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--color-lime); color: var(--color-lime); font-size: 0.8125rem; font-weight: 500; background: rgb(0 0 0 / 0.7); }
+
+  .clip-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: #fff; background: rgb(0 0 0 / 0.6); border: 1px solid rgb(255 255 255 / 0.45); transition: background-color 0.2s, color 0.2s; }
+  .clip-button:hover { background: #000; color: var(--color-lime); }
+
+  .card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
+
+  .link { color: var(--color-lime); font-weight: 600; text-underline-offset: 0.3em; text-decoration: underline; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  /* Missing business details stay visibly unfinished. */
+  .pending { border: 1px dashed #7d837d; border-radius: 12px; padding: 0.15rem 0.6rem; color: var(--color-soft); }
+
+  /* The curved light that runs through every app screen. */
+  .arc { position: absolute; pointer-events: none; border-radius: 50%; border-top: 2px solid #f3ffc4;
+    box-shadow: 0 -1px 5px #dcff4a, 0 -3px 20px #7dff00, inset 0 6px 16px -4px #a8ff1c, inset 0 26px 60px -22px #58e000, inset 0 80px 140px -80px #2f9400;
+    mask-image: linear-gradient(90deg, transparent 8%, #000 46%, #000 60%, transparent 92%), linear-gradient(#000 25%, transparent 52%);
+    mask-composite: intersect; }
+
+  .phone { position: relative; flex-shrink: 0; align-self: flex-start; aspect-ratio: 393 / 852; overflow: hidden; background: #000;
+    border-radius: 13.5% / 6.2%; outline: 1px solid #000;
+    box-shadow: 0 0 0 5px #0a0c0a, 0 0 0 6.5px #5c625c, 0 0 0 7.5px #1c201c, 0 40px 80px -20px #000; }
+}
+
+/* Hero entrance: plays without JavaScript, finishes in about a second. */
+@keyframes rise { from { transform: translateY(105%) skewX(-6deg); } to { transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+.hero-line { display: block; overflow: hidden; padding: 0.06em 0.12em 0.06em 0; margin: -0.06em 0; }
+.hero-line > span { display: block; animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-line:nth-child(2) > span { animation-delay: 0.1s; }
+
+/* The headline waits until the loading screen lifts. */
+html[data-covered] .hero-line > span { animation: none; transform: translateY(105%); }
+
+/* Loading screen: a black curtain with the app's curved light along its lower edge. */
+.loader { --draw: 1.25s; --drop: 14vh;
+  position: fixed; inset: 0 -12vw auto; z-index: 60; height: calc(100lvh + var(--drop)); display: grid; place-items: center; padding-bottom: var(--drop);
+  background: #000; border-radius: 0 0 50% 50% / 0 0 var(--drop) var(--drop);
+  box-shadow: 0 2px 0 #f3ffc4, 0 4px 10px #dcff4a, 0 8px 44px #7dff00;
+  /* If the script never runs, the page still opens. */
+  animation: loader-off 0.4s 8s both; }
+.loader[data-quick] { --draw: 0.6s; animation: appear 0.18s both; }
+.loader[data-phase="leaving"] { transform: translateY(calc(-100% - 5rem)); transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1); pointer-events: none; }
+.loader[data-phase="idle"] { display: none; }
+
+.loader-mark { position: relative; width: clamp(14rem, 26vw, 25rem); aspect-ratio: 744 / 528; }
+.loader-mark > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The logo's own light line is hidden here, because the loader draws it. */
+.loader-mark > div { mask-image: linear-gradient(#000 84.5%, transparent 86.5%); }
+.loader-mark img { width: 100%; height: 100%; }
+.loader-dim { filter: grayscale(1) brightness(0.3); }
+.loader-lit img { mask: linear-gradient(105deg, #000 44%, transparent 56%) 100% 0 / 240% 100% no-repeat; animation: loader-sweep var(--draw) cubic-bezier(0.5, 0, 0.2, 1) both; }
+.loader-glint { filter: brightness(1.9); }
+.loader-glint img { mask: linear-gradient(105deg, transparent 46%, #000 50%, transparent 54%) 100% 0 / 240% 100% no-repeat; animation: loader-sweep 1.5s ease-in-out var(--draw) infinite backwards; }
+.loader-line, .loader-spark { stroke-linecap: round; }
+.loader-line { stroke-dasharray: 100 300; stroke: #b6ff1a; stroke-width: 6; filter: drop-shadow(0 0 5px #a8ff1c) drop-shadow(0 0 16px #58e000); animation: loader-draw var(--draw) cubic-bezier(0.5, 0, 0.2, 1) both; }
+.loader-spark { stroke: #fbffe9; stroke-width: 5; stroke-dasharray: 16 400; stroke-dashoffset: 18; animation: loader-run 1.5s ease-in-out var(--draw) infinite backwards; }
+
+@keyframes loader-sweep { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes loader-draw { from { stroke-dashoffset: 103; } to { stroke-dashoffset: 0; } }
+@keyframes loader-run { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -102; } }
+@keyframes loader-off { to { opacity: 0; visibility: hidden; } }
+
+/* Reduced motion: the lit logo stands still, and the screen fades instead of lifting. */
+@media (prefers-reduced-motion: reduce) {
+  .loader { animation: loader-off 0.4s 8s both !important; }
+  .loader[data-quick], .loader:not([data-phase="open"]) { animation: none !important; }
+  .loader[data-phase="leaving"] { transform: none; opacity: 0; transition: opacity 0.25s !important; }
+  .loader-lit img, .loader-line { animation: none; mask: none; }
+  .loader-glint, .loader-spark { display: none; }
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+
+/* Slider that turns the 3D head */
+.turn { appearance: none; height: 2.75rem; background: transparent; cursor: pointer; }
+.turn::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-line), #7d857d 50%, var(--color-line)); }
+.turn::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-line), #7d857d 50%, var(--color-line)); }
+.turn::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.8rem; border: 0; border-radius: 50%; background: var(--color-lime); }
+.turn::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--color-lime); }
